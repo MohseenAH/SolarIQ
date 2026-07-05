@@ -1,55 +1,77 @@
-# ☀️ SolarIQ - Smart Solar Energy Forecasting & Insights Dashboard
+# ☀️ SolarIQ – Smart Solar Energy Forecasting & Insights Dashboard
 
-A smart solar energy prediction and monitoring system using machine learning to optimize solar panel performance and provide actionable insights.
+A smart solar energy prediction and monitoring system powered by Machine Learning to optimize solar panel performance and provide real-time insights through an interactive dashboard.
 
-**Key Features:**
-- 90% prediction accuracy for solar energy output
-- Real-time monitoring and analytics dashboard
-- Predictive maintenance alerts
-- ML-powered recommendations
-- 24/7 monitoring
+---
+
+## 🚀 Key Features
+
+- ☀️ Solar energy prediction using Machine Learning
+- 🌤️ Real-time weather data integration
+- 📍 Automatic location detection
+- 📊 Interactive analytics dashboard
+- 📈 Weather and solar energy visualization
+- 🔔 Predictive alerts and recommendations
+- 📱 Responsive and user-friendly interface
+- ⚡ Fast and efficient performance
 
 ---
 
 ## 🛠️ Tech Stack
 
-**Frontend:** React.js, Vite, Tailwind CSS  
-**Backend:** Node.js, Express.js  
-**Database:** MySQL  
-**ML:** Python (Prediction API)  
+### Frontend
+- React.js
+- Vite
+- Tailwind CSS
+- JavaScript
+
+### Backend
+- Node.js
+- Express.js
+
+### Database
+- MySQL
+
+### Machine Learning
+- Python
+- Flask
 
 ---
 
-## 👥 Team
-
-- Irfaan Patel
-- Abrar Khatri
-- Atharv Sawant
-- Mohseen Hawaldar
-
----
-
-## �📦 Installation
+## 📦 Installation
 
 ### Prerequisites
+
 - Node.js v18+
 - Python 3.8+
-- MongoDB or MySQL
+- MySQL Server
 
-### Quick Setup
+### Clone Repository
+
 ```bash
-# Clone repository
-git clone <repository-url>
-cd SolarIQ
+git clone https://github.com/YOUR_USERNAME/SolarIQ-final-year-project.git
+cd SolarIQ-final-year-project
+```
 
-# Frontend
-cd client && npm install && cd ..
+### Install Frontend Dependencies
 
-# Backend
-cd server && npm install && cd ..
+```bash
+cd client
+npm install
+```
 
-# ML Server
-cd ml && pip install -r requirements.txt
+### Install Backend Dependencies
+
+```bash
+cd ../server
+npm install
+```
+
+### Install Machine Learning Dependencies
+
+```bash
+cd ../ml
+pip install -r requirements.txt
 ```
 
 ---
@@ -57,51 +79,70 @@ cd ml && pip install -r requirements.txt
 ## 🚀 Running the Project
 
 ### Start Frontend
+
 ```bash
 cd client
 npm run dev
-# http://localhost:5173
+```
+
+Runs at:
+
+```
+http://localhost:5173
 ```
 
 ### Start Backend
+
 ```bash
 cd server
 npm run dev
-# http://localhost:5000
 ```
 
-### Start ML Server
+Runs at:
+
+```
+http://localhost:5000
+```
+
+### Start Machine Learning Server
+
 ```bash
 cd ml
 python ml_server.py
-# http://localhost:5001
+```
+
+Runs at:
+
+```
+http://localhost:5001
 ```
 
 ---
 
-## 🔧 Environment Configuration
+## ⚙️ Environment Variables
 
 ### Backend (.env)
+
 ```env
 PORT=
 NODE_ENV=
-MONGODB_URI=
 DB_HOST=
 DB_USER=
 DB_PASS=
 DB_NAME=
 JWT_SECRET=
-JWT_EXPIRE=
 ML_SERVER_URL=
 ```
 
 ### Frontend (.env)
+
 ```env
 VITE_API_URL=
 VITE_ML_API_URL=
 ```
 
-### ML Server (.env)
+### Machine Learning (.env)
+
 ```env
 FLASK_ENV=
 PORT=
@@ -111,40 +152,141 @@ DEBUG=
 
 ---
 
-##  Project Structure
+## 📁 Project Structure
 
 ```
-SolarIQ/
-├── client/          # React Frontend
-├── server/          # Express Backend
-├── ml/              # Python ML Server
-└── README.md
+SolarIQ-final-year-project
+│
+├── client/
+├── server/
+├── ml/
+├── screenshots/
+├── README.md
+└── .gitignore
 ```
 
-For detailed documentation, see [QUICK_REFERENCE.md](./QUICK_REFERENCE.md)
+---
+
+# 📸 Project Screenshots
+
+## 🏠 Home Page
+
+![Home](screenshots/1%20Home.jpg)
+
+![Home](screenshots/1.1%20Home.jpg)
+
+---
+
+## 👤 User Registration
+
+![Register](screenshots/1.3%20Home-Register.png)
+
+---
+
+## 🔐 User Login
+
+![Login](screenshots/1.4%20Home-Login.png)
+
+---
+
+## 📊 Dashboard
+
+![Dashboard](screenshots/2%20Dashboard.jpg)
+
+---
+
+## 📈 Dashboard with Solar Panel
+
+![Dashboard](screenshots/2.1%20Dashboard%20-%20with%20Panel.jpg)
+
+![Dashboard](screenshots/2.2%20Dashboard%20-%20with%20Panel.jpg)
+
+![Dashboard](screenshots/2.3%20Dashboard%20-%20with%20Panel.jpg)
+
+---
+
+## 📉 Dashboard Analytics
+
+![Analytics](screenshots/2.4%20Dashboard-Analytics%20-%20with%20Panel.jpg)
+
+![Analytics](screenshots/2.5%20Dashboard-Analytics%20-%20with%20Panel.jpg)
+
+---
+
+## 🚨 Dashboard Alerts
+
+![Alerts](screenshots/2.7%20Dashboard-Alerts%20with%20Panel.jpg)
+
+---
+
+## ⚙️ Setup
+
+![Setup](screenshots/3%20Setup.jpg)
+
+![Setup Date](screenshots/3.1%20Setup%20-%20Date.jpg)
+
+![Setup Panel](screenshots/3.1%20Setup%20-%20Panel.jpg)
 
 ---
 
 ## ⚠️ Troubleshooting
 
-**Port already in use:**
+### Database Connection Error
+
+- Ensure MySQL Server is running.
+- Verify your database credentials in the `.env` file.
+
+### Port Already in Use
+
 ```bash
-# Kill process on port
-# Windows: netstat -ano | findstr :5000 → taskkill /PID <PID> /F
-# Linux/Mac: lsof -i :5000 → kill -9 <PID>
+# Windows
+netstat -ano | findstr :5000
+
+taskkill /PID <PID> /F
 ```
 
-**Module not found:**
+### Module Not Found
+
 ```bash
-# Clear node_modules and reinstall
-rm -rf node_modules package-lock.json
+rm -rf node_modules
 npm install
 ```
 
-**Database connection error:**
-- Ensure MySQL is running
-- Check connection string in .env file
+---
+
+## 🔮 Future Enhancements
+
+- 🤖 Advanced AI Prediction Model
+- 📱 Android & iOS Application
+- ☁️ Cloud Deployment
+- 📊 Monthly Report Generation
+- 📧 Email Notifications
+- 🔐 Enhanced User Authentication
 
 ---
 
-**Made with ❤️ by SolarIQ Team**
+## 🎓 Academic Information
+
+**Project Title:** SolarIQ – Smart Solar Energy Forecasting & Insights Dashboard
+
+**Department:** Computer Engineering
+
+**University:** Savitribai Phule Pune University
+
+**Academic Year:** 2026–27
+
+---
+
+## ❤️ Acknowledgements
+
+Special thanks to our project guide, faculty members, and everyone who supported us throughout the development of this project.
+
+---
+
+<div align="center">
+
+### ⭐ If you like this project, don't forget to star the repository!
+
+**Made with ❤️ by the SolarIQ Team**
+
+</div>
