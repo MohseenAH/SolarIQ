@@ -1,0 +1,16 @@
+node_modules
+node_modules.bak-*
+*/node_modules
+*/node_modules.bak-*
+.npm-cache
+.npm-cache-release
+.git
+.env
+.env.*
+!.env.example
+dist
+client/dist
+coverage
+*.log
+SOLARIQ_IMPLEMENTATION_HANDOVER.md
+SOLARIQ_RELEASE_REPORT.md

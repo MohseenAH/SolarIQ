@@ -3,59 +3,70 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-    --radius: 0.5rem;
-  }
-}
-
-@layer base {
-  * {
-    border-color: hsl(var(--border));
-  }
   body {
-    background-color: #f7f9fb;
-    color: hsl(var(--foreground));
-    font-family: 'Roboto', sans-serif;
+    @apply bg-canvas font-sans text-ink antialiased;
   }
-  .dark body {
-    background-color: hsl(var(--background));
+
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    @apply w-full rounded-lg border border-slate-300 bg-surface px-3.5 py-2.5 text-sm text-ink transition-colors placeholder:text-slate-400 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+
+  input[type="range"] {
+    @apply w-full accent-primary;
+  }
+
+  button,
+  a {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary;
   }
 }
 
-@keyframes glow {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+@layer components {
+  .card {
+    @apply rounded-xl border border-border bg-surface p-5 shadow-sm;
   }
-  50% {
-    box-shadow: 0 0 40px rgba(0, 255, 255, 0.7);
-  }
-}
 
-.glow {
-  animation: glow 2s infinite alternate;
+  .card-blue {
+    @apply rounded-xl border-0 bg-gradient-to-br from-primary via-blue-600 to-blue-700 p-6 text-white shadow-sm;
+  }
+
+  .button {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-ink shadow-sm transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .button-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-sm font-semibold text-danger transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .field {
+    @apply space-y-1.5;
+  }
+
+  .error {
+    @apply text-sm font-medium text-danger;
+  }
+
+  .hero-bg {
+    background:
+      radial-gradient(ellipse at 12% 20%, #dbeafe, transparent 42%),
+      radial-gradient(ellipse at 90% 80%, #cffafe, transparent 40%),
+      #ffffff;
+  }
+
+  .auth-bg {
+    background:
+      radial-gradient(ellipse at 10% 10%, #dbeafe, transparent 58%),
+      radial-gradient(ellipse at 90% 100%, #dff7fa, transparent 50%),
+      #f6f8fc;
+  }
 }

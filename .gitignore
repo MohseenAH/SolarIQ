@@ -1,20 +1,12 @@
-# Dependencies
 node_modules/
-
-# Environment variables
+node_modules.bak-*/
+.npm-cache/
+.npm-cache-release/
 .env
-.env.local
-
-# Build output
+.env.*
+!.env.example
 dist/
-build/
-
-# Logs
+client/dist/
+coverage/
 *.log
-
-# VS Code settings
-.vscode/
-
-# Operating system files
-.DS_Store
-Thumbs.db
+npm-install*.log
