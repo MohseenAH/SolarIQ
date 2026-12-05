@@ -24,7 +24,10 @@ SolarIQ is a physics-based solar energy forecasting web application. It provides
   - Today's local date (resolved via the location's IANA timezone) uses the OpenWeatherMap current weather snapshot cached per location for `WEATHER_SNAPSHOT_TTL_MINUTES` (20 minutes default), invalidated immediately on coordinate/timezone updates.
   - Future dates within the OpenWeatherMap 5-day/3-hour forecast window (`/data/2.5/forecast`) use date-specific forecast slots grouped in the location's local timezone—current weather is never reused for future dates.
   - Past dates and dates beyond the 5-day provider window are rejected (`400`).
-- **Scope & Limitations**: SolarIQ does not use Python, Flask, trained machine learning models, or physical inverter/meter telemetry. Any optional 30-day simulated outlook shown on `/analytics` is deterministic and explicitly badged as simulated.
+## Public Demo Release & Scope Limitations
+
+- **Frontend-only public preview**: The public Vercel deployment runs with `VITE_PUBLIC_DEMO_MODE=true`. The landing page (`/`) and browser-only solar calculator (`/demo`) are fully active without backend connectivity; account sign-in, registration, and saved forecast persistence are temporarily disabled on the public preview until the Express API and MySQL backend are deployed.
+- **No ML or physical telemetry**: SolarIQ does not use Python, Flask, trained machine learning models, or physical inverter/meter telemetry. Any optional 30-day simulated outlook shown on `/analytics` is deterministic and explicitly badged as simulated.
 
 ## Local Setup
 

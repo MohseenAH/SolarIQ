@@ -13,6 +13,7 @@ import {
 } from "../schemas/demo";
 
 type FieldKey = keyof DemoRawInputs;
+const IS_PUBLIC_DEMO_MODE = import.meta.env.VITE_PUBLIC_DEMO_MODE === "true";
 
 const FIELD_META: Array<{
   key: FieldKey;
@@ -127,12 +128,20 @@ export function DemoPage() {
             <Link to="/" className="button-ghost">
               Home
             </Link>
-            <Link to="/login" className="button-secondary">
-              Login
-            </Link>
-            <Link to="/register" className="button">
-              Register
-            </Link>
+            {IS_PUBLIC_DEMO_MODE ? (
+              <Link to="/login" className="button-secondary">
+                Account Status
+              </Link>
+            ) : (
+              <>
+                <Link to="/login" className="button-secondary">
+                  Login
+                </Link>
+                <Link to="/register" className="button">
+                  Register
+                </Link>
+              </>
+            )}
           </nav>
         </div>
       </header>
@@ -295,10 +304,21 @@ export function DemoPage() {
               </ul>
 
               <div className="mt-5 border-t border-border pt-4">
-                <Link to="/register" className="button w-full">
-                  <span>Register for detailed forecasting and analytics</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                {IS_PUBLIC_DEMO_MODE ? (
+                  <p className="text-xs text-muted">
+                    Public Demo Release: authenticated forecasting, MySQL persistence, and live
+                    OpenWeatherMap lookups are disabled in this frontend-only deployment.{" "}
+                    <Link to="/login" className="font-semibold text-primary hover:underline">
+                      View deployment status
+                    </Link>
+                    .
+                  </p>
+                ) : (
+                  <Link to="/register" className="button w-full">
+                    <span>Register for detailed forecasting and analytics</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </Card>
           </div>

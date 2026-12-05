@@ -208,6 +208,14 @@ export function extractApiError(err: unknown, fallback: string): ApiErrorInfo {
         "Request blocked by origin security policy. Verify your browser URL and server CLIENT_ORIGIN configuration."
     };
   }
+  if (status === 404 || status === 405) {
+    return {
+      status,
+      code: code || "API_UNAVAILABLE",
+      message:
+        "The SolarIQ backend API is not connected in this public demo deployment. Use /demo for the browser-only calculator."
+    };
+  }
   if (status !== undefined && status >= 500) {
     return {
       status,

@@ -12,13 +12,13 @@ type AuthFieldErrors = {
 };
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const IS_PUBLIC_DEMO_MODE = import.meta.env.VITE_PUBLIC_DEMO_MODE === "true";
 
 export function AuthPage({ mode }: { mode: "login" | "register" }) {
   const auth = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const isRegister = mode === "register";
-  const isPublicDemoOnly = !import.meta.env.DEV && !import.meta.env.VITE_API_BASE_URL;
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -44,6 +44,7 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (IS_PUBLIC_DEMO_MODE) return;
     setError("");
     const validationErrors = validateFields();
     setFieldErrors(validationErrors);
@@ -131,156 +132,170 @@ export function AuthPage({ mode }: { mode: "login" | "register" }) {
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight text-ink">
-            {isRegister ? "Create your SolarIQ account" : "Welcome back"}
+            {IS_PUBLIC_DEMO_MODE
+              ? "Accounts unavailable in public demo"
+              : isRegister
+                ? "Create your SolarIQ account"
+                : "Welcome back"}
           </h1>
           <p className="mt-1 text-sm text-muted">
             Physics-based solar planning for your installations.
           </p>
 
-          {isPublicDemoOnly && (
-            <div className="mt-4">
+          {IS_PUBLIC_DEMO_MODE ? (
+            <div className="mt-6 space-y-4">
               <AlertBanner tone="warning" title="Public demo release">
-                Account sign-in, registration, and cloud forecast persistence require a connected
-                backend API and are disabled in this public frontend preview.{" "}
-                <Link to="/demo" className="font-semibold underline">
-                  Open the browser-only solar calculator
-                </Link>
-                .
+                Account sign-in, registration, and saved forecast persistence require the Express API
+                and MySQL database, which are offline in this frontend-only public release.
               </AlertBanner>
+              <p className="text-sm text-muted">
+                Use the browser-based solar calculator to estimate daily energy, monthly output, and
+                electricity savings without an account.
+              </p>
+              <Link to="/demo" className="button w-full">
+                Open interactive solar calculator
+              </Link>
+              <Link to="/" className="button-secondary w-full">
+                Back to home
+              </Link>
             </div>
-          )}
-
-          <form className="mt-6 space-y-4" noValidate onSubmit={(e) => void submit(e)}>
-            {isRegister && (
-              <div className="field">
-                <label htmlFor="auth-name" className="block text-sm font-semibold text-ink">
-                  Full name
-                </label>
-                <input
-                  id="auth-name"
-                  name="name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => {
-                    setName(e.target.value);
-                    if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: undefined }));
-                  }}
-                  placeholder="Your name"
-                  required
-                  minLength={2}
-                  maxLength={120}
-                  autoComplete="name"
-                  aria-invalid={Boolean(fieldErrors.name)}
-                />
-                {fieldErrors.name && (
-                  <p className="error" role="alert">
-                    {fieldErrors.name}
-                  </p>
+          ) : (
+            <>
+              <form className="mt-6 space-y-4" noValidate onSubmit={(e) => void submit(e)}>
+                {isRegister && (
+                  <div className="field">
+                    <label htmlFor="auth-name" className="block text-sm font-semibold text-ink">
+                      Full name
+                    </label>
+                    <input
+                      id="auth-name"
+                      name="name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (fieldErrors.name) {
+                          setFieldErrors((prev) => ({ ...prev, name: undefined }));
+                        }
+                      }}
+                      placeholder="Your name"
+                      required
+                      minLength={2}
+                      maxLength={120}
+                      autoComplete="name"
+                      aria-invalid={Boolean(fieldErrors.name)}
+                    />
+                    {fieldErrors.name && (
+                      <p className="error" role="alert">
+                        {fieldErrors.name}
+                      </p>
+                    )}
+                  </div>
                 )}
-              </div>
-            )}
 
-            <div className="field">
-              <label htmlFor="auth-email" className="block text-sm font-semibold text-ink">
-                Email address
-              </label>
-              <input
-                id="auth-email"
-                name="email"
-                type="email"
-                value={email}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                  if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: undefined }));
-                }}
-                placeholder="you@example.com"
-                required
-                maxLength={254}
-                autoComplete="email"
-                aria-invalid={Boolean(fieldErrors.email)}
-              />
-              {fieldErrors.email && (
-                <p className="error" role="alert">
-                  {fieldErrors.email}
-                </p>
-              )}
-            </div>
-
-            <div className="field">
-              <label htmlFor="auth-password" className="block text-sm font-semibold text-ink">
-                Password
-              </label>
-              <div className="relative">
-                <input
-                  id="auth-password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    if (fieldErrors.password) {
-                      setFieldErrors((prev) => ({ ...prev, password: undefined }));
-                    }
-                  }}
-                  placeholder="At least 8 characters"
-                  required
-                  minLength={8}
-                  maxLength={128}
-                  autoComplete={isRegister ? "new-password" : "current-password"}
-                  className="pr-11"
-                  aria-invalid={Boolean(fieldErrors.password)}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-ink"
-                >
-                  {showPassword ? (
-                    <EyeOff className="h-4 w-4" aria-hidden="true" />
-                  ) : (
-                    <Eye className="h-4 w-4" aria-hidden="true" />
+                <div className="field">
+                  <label htmlFor="auth-email" className="block text-sm font-semibold text-ink">
+                    Email address
+                  </label>
+                  <input
+                    id="auth-email"
+                    name="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (fieldErrors.email) {
+                        setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                      }
+                    }}
+                    placeholder="you@example.com"
+                    required
+                    maxLength={254}
+                    autoComplete="email"
+                    aria-invalid={Boolean(fieldErrors.email)}
+                  />
+                  {fieldErrors.email && (
+                    <p className="error" role="alert">
+                      {fieldErrors.email}
+                    </p>
                   )}
-                </button>
-              </div>
-              {fieldErrors.password && (
-                <p className="error" role="alert">
-                  {fieldErrors.password}
-                </p>
-              )}
-            </div>
+                </div>
 
-            {error && (
-              <AlertBanner tone="danger">
-                <span role="alert">{error}</span>
-              </AlertBanner>
-            )}
+                <div className="field">
+                  <label htmlFor="auth-password" className="block text-sm font-semibold text-ink">
+                    Password
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="auth-password"
+                      name="password"
+                      type={showPassword ? "text" : "password"}
+                      value={password}
+                      onChange={(e) => {
+                        setPassword(e.target.value);
+                        if (fieldErrors.password) {
+                          setFieldErrors((prev) => ({ ...prev, password: undefined }));
+                        }
+                      }}
+                      placeholder="At least 8 characters"
+                      required
+                      minLength={8}
+                      maxLength={128}
+                      autoComplete={isRegister ? "new-password" : "current-password"}
+                      className="pr-11"
+                      aria-invalid={Boolean(fieldErrors.password)}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword((prev) => !prev)}
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-muted hover:bg-slate-100 hover:text-ink"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <Eye className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                  {fieldErrors.password && (
+                    <p className="error" role="alert">
+                      {fieldErrors.password}
+                    </p>
+                  )}
+                </div>
 
-            <Button type="submit" disabled={loading || isPublicDemoOnly} className="w-full">
-              {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-              <span>
-                {isPublicDemoOnly
-                  ? "Backend API unavailable in public demo"
-                  : loading
-                    ? isRegister
-                      ? "Creating account…"
-                      : "Signing in…"
-                    : isRegister
-                      ? "Create account"
-                      : "Sign in"}
-              </span>
-            </Button>
-          </form>
+                {error && (
+                  <AlertBanner tone="danger">
+                    <span role="alert">{error}</span>
+                  </AlertBanner>
+                )}
 
-          <p className="mt-5 text-center text-sm text-muted">
-            {isRegister ? "Already have an account?" : "New to SolarIQ?"}{" "}
-            <Link
-              className="font-semibold text-primary hover:underline"
-              to={isRegister ? "/login" : "/register"}
-            >
-              {isRegister ? "Sign in" : "Create an account"}
-            </Link>
-          </p>
+                <Button type="submit" disabled={loading} className="w-full">
+                  {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                  <span>
+                    {loading
+                      ? isRegister
+                        ? "Creating account…"
+                        : "Signing in…"
+                      : isRegister
+                        ? "Create account"
+                        : "Sign in"}
+                  </span>
+                </Button>
+              </form>
+
+              <p className="mt-5 text-center text-sm text-muted">
+                {isRegister ? "Already have an account?" : "New to SolarIQ?"}{" "}
+                <Link
+                  className="font-semibold text-primary hover:underline"
+                  to={isRegister ? "/login" : "/register"}
+                >
+                  {isRegister ? "Sign in" : "Create an account"}
+                </Link>
+              </p>
+            </>
+          )}
         </Card>
       </main>
     </div>

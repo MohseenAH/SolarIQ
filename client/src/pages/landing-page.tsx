@@ -20,6 +20,8 @@ const FEATURES = [
   }
 ];
 
+const IS_PUBLIC_DEMO_MODE = import.meta.env.VITE_PUBLIC_DEMO_MODE === "true";
+
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-surface text-ink">
@@ -29,11 +31,11 @@ export function LandingPage() {
             <BrandLogo />
           </Link>
           <nav aria-label="Primary navigation" className="flex items-center gap-2 sm:gap-3">
-            <Link to="/demo" className="button-ghost">
+            <Link to="/demo" className="button">
               Try Demo
             </Link>
-            <Link to="/login" className="button">
-              Login
+            <Link to="/login" className="button-secondary">
+              {IS_PUBLIC_DEMO_MODE ? "Account Status" : "Login"}
             </Link>
           </nav>
         </div>
@@ -56,9 +58,15 @@ export function LandingPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/login" className="button-secondary px-6 py-3 text-base">
-                Login
+                {IS_PUBLIC_DEMO_MODE ? "Account Status" : "Login"}
               </Link>
             </div>
+            {IS_PUBLIC_DEMO_MODE && (
+              <p className="mt-4 text-xs font-medium text-muted">
+                Public Demo Release · Interactive calculator is active; account login and saved
+                cloud forecasts require the backend service.
+              </p>
+            )}
           </div>
         </section>
 

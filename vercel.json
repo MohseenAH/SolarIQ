@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "client/dist",
+  "build": {
+    "env": {
+      "VITE_PUBLIC_DEMO_MODE": "true"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",
